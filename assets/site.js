@@ -50,9 +50,11 @@
   var WA = 'https://wa.me/16728553515?text=';
   function waText(a){
     var k = a.dataset.wa, co = a.dataset.cohort ? ', ' + a.dataset.cohort + ' cohort' : '';
-    if (k === 'hk') return "Hi LevelUp, I'd like to book Build and Launch Your Own AI App in Hong Kong (in person, starts 2 February) at HK$" + HK.toLocaleString('en-US') + '. Please send me the booking details.';
+    if (k === 'hk') return "Hi LevelUp, I'd like to book Build and launch your own AI app in Hong Kong (in person, starts 2 February) at HK$" + HK.toLocaleString('en-US') + '. Please send me the booking details.';
     if (k === 'automation') return "Hi LevelUp, I'd like to join AI for Automation (4 weeks live online, starts January 2027" + co + ') at ' + money(ccy, P.early[ccy]) + '. Please send me the booking details.';
     if (k === 'pick') return "Hi LevelUp, which course fits me?";
+    if (k === 'ask-hk') return "Hi LevelUp, I have a question about Build and launch your own AI app in Hong Kong.";
+    if (k === 'ask-auto') return "Hi LevelUp, I have a question about AI for Automation.";
     return "Hi LevelUp, I have a question about your courses.";
   }
   function waLinks(){ $$('[data-wa]').forEach(function(a){ a.href = WA + encodeURIComponent(waText(a)); a.target = '_blank'; a.rel = 'noopener'; }); }

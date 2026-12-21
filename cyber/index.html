@@ -123,6 +123,10 @@ select option{color:var(--ink)}
 footer{background:var(--dark);color:#8E8B82;font-size:14px;padding:28px 0;border-top:1px solid rgba(255,255,255,.08)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#d9d6cd}
+.ccy-toggle{display:inline-flex;flex-wrap:wrap;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:5px;margin-top:22px;max-width:100%}
+.ccy-toggle button{border:0;background:transparent;height:38px;padding:0 14px;border-radius:999px;font:600 14.5px var(--body);color:var(--ink2);cursor:pointer}
+.ccy-toggle button.on{background:var(--ink);color:#fff}
+.ccynote{font-size:13.5px;color:var(--muted);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -140,7 +144,7 @@ footer a{color:#d9d6cd}
       <h1>learn to <em>hack</em> the AI.</h1>
       <p class="sub">Short, hands-on cybersecurity courses for the AI era, then paid gigs. You learn by breaking real systems, including a deliberately vulnerable AI chatbot, guided by people who defend companies for a living. Learn it, then earn from it.</p>
       <div class="ctas"><a class="btn btn-o" href="#join">Enrol now →</a><a class="btn btn-g" href="#hackthebot">Try Hack the Bot</a></div>
-      <div class="chips"><span class="chip"><b>4</b> weeks · certificate</span><span class="chip"><b>Starts January 2027</b></span><span class="chip">Mini <s>US$150</s> <b>US$99</b></span><span class="chip">Short Course <s>US$1,500</s> <b>US$1,000</b></span><span class="chip"><b>Paid gigs</b> after you pass</span></div>
+      <div class="chips"><span class="chip"><b>4</b> weeks · certificate</span><span class="chip"><b>Starts January 2027</b></span><span class="chip">Mini <s><span data-p="mini-was">US$150</span></s> <b><span data-p="mini">US$99</span></b></span><span class="chip">Short Course <s><span data-p="short-was">US$1,500</span></s> <b><span data-p="short">US$1,000</span></b></span><span class="chip"><b>Paid gigs</b> after you pass</span></div>
     </div>
     <div class="term" aria-label="Example Hack the Bot challenge">
       <div class="bar"><i></i><i></i><i></i><span>hack-the-bot · level 3 of 10</span></div>
@@ -177,13 +181,15 @@ footer a{color:#d9d6cd}
     <p class="eyebrow">Programs</p>
     <h2>three ways in.</h2>
     <p class="lead">Women in Tech scholarships: up to 3 funded seats in every cohort. Corporate team workshops on request.</p>
+    <div class="ccy-toggle" role="group" aria-label="Currency"><button type="button" data-ccy="USD">USD</button><button type="button" data-ccy="HKD">HKD</button><button type="button" data-ccy="SGD">SGD</button><button type="button" data-ccy="AED">AED</button><button type="button" data-ccy="GBP">GBP</button><button type="button" data-ccy="CAD">CAD</button><button type="button" data-ccy="PHP">PHP</button><button type="button" data-ccy="INR">INR</button></div>
+    <p class="ccynote" id="ccyNote">Prices shown in USD.</p>
     <div class="cards">
       <div class="card hot">
         <span class="tag">Hong Kong · live</span>
         <h3>Cyber Short Course, Hong Kong</h3>
         <p>4 weeks of structured live sessions, certificate at the end. Tuesdays 7:30 to 9:30pm online, Saturdays 10:30am to 12:30pm in person, a Thursday 7:30 to 9:30pm AMA, and a hack night where you come in and build with the instructors. Small founding cohort.</p>
         <ul><li>How attacks work, networks and cloud</li><li>Ethical hacking and AI red-teaming</li><li>Defend: lock down prompts, data and agents</li><li>Certificate, portfolio and LevelUp Jobs access</li></ul>
-        <div class="price"><s style="opacity:.6">US$1,500</s> <b>US$1,000</b> <em class="savetag">Early bird · save 33%</em><br><small>4 weeks · structured live sessions · certificate · starts January 2027</small></div>
+        <div class="price"><s style="opacity:.6"><span data-p="short-was">US$1,500</span></s> <b><span data-p="short">US$1,000</span></b> <em class="savetag" data-save="short">Early bird · save 33%</em><br><small>4 weeks · structured live sessions · certificate · starts January 2027</small></div>
         <a class="btn btn-o" href="/#buy-cyber_short" style="margin-top:12px;align-self:flex-start">Enrol now →</a>
       </div>
       <div class="card">
@@ -191,7 +197,7 @@ footer a{color:#d9d6cd}
         <h3>Cyber Mini</h3>
         <p>The same 4-week course at your own pace. Work through the Hack the Bot labs on your schedule and join a live AMA every week as you go.</p>
         <ul><li>4 weeks self-paced, from anywhere</li><li>A live AMA every Thursday, 7:30 to 9:30pm</li><li>Hands-on labs: prompt injection and jailbreaks</li><li>A clear next step into the Short Course</li></ul>
-        <div class="price"><s style="opacity:.6">US$150</s> <b>US$99</b> <em class="savetag">Early bird · save 34%</em><br><small>Mini · 4 weeks self-paced + weekly AMAs</small></div>
+        <div class="price"><s style="opacity:.6"><span data-p="mini-was">US$150</span></s> <b><span data-p="mini">US$99</span></b> <em class="savetag" data-save="mini">Early bird · save 34%</em><br><small>Mini · 4 weeks self-paced + weekly AMAs</small></div>
         <a class="btn btn-k" href="/#buy-cyber_mini" style="margin-top:12px;align-self:flex-start">Enrol now →</a>
       </div>
       <div class="card" id="hackthebot">
@@ -290,5 +296,7 @@ document.getElementById('wl').addEventListener('submit',function(e){
    .catch(function(){m.textContent='Something went wrong. Email team@levellup.co and we will add you.';});
 });
 </script>
+<script src="../assets/draft-prices.js"></script>
+<script src="../assets/currency.js"></script>
 </body>
 </html>

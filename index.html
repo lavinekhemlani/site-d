@@ -836,7 +836,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
         <p>Four weeks from idea to a live AI app with your own link, a database, a login and a checkout. You direct the AI; it writes the code. No coding needed.</p>
         <div class="toolrow"><span>Google Antigravity</span><span>Gemini</span><span>Supabase</span><span>Vercel</span><span>Stripe</span></div>
         <div class="cl-side">
-          <ul class="cl-p"><li><span>4-week course · from Wed 17 Feb · 20 hours live</span><b><span data-p="avi_course">US$1,000</span></b></li></ul>
+          <ul class="cl-p"><li><span>4-week course · from Wed 17 Feb · 20 hours live</span><b><span data-p="avi_course">HK$7,800</span></b></li></ul>
           <div class="cl-a"><button type="button" class="btn btn-k" data-reserve data-track="avi_course">Book on WhatsApp</button><a class="btn btn-o" href="build-your-ai-app/">Course details</a></div>
         </div>
       </div>
@@ -1165,7 +1165,7 @@ Thanks,
     <h2 class="rv">before you enrol.</h2>
     <div class="faq">
       <details class="q rv"><summary>What's the difference between a Mini and a Short Course?</summary><p>Both run for 4 weeks. The Mini is self-paced: you work through it on your own schedule and join live AMAs every week as you go. The Short Course is the structured version: 4 weeks of live sessions with your cohort from January 2027, ending with something shipped. Cyber Short Course graduates earn a certificate.</p></details>
-      <details class="q rv"><summary>How much does it cost?</summary><p>Every track is priced the same. Mini: US$99 early bird (regular US$150). Short Course: US$1,000 early bird (regular US$1,500). Prices are also shown in HKD, SGD, AED, GBP, CAD, PHP and INR.</p></details>
+      <details class="q rv"><summary>How much does it cost?</summary><p>Every track is priced the same. Mini: <span data-p="mini">US$99</span> early bird (regular <span data-p="mini-was">US$150</span>). Short Course: <span data-p="short">US$1,000</span> early bird (regular <span data-p="short-was">US$1,500</span>). Use the currency picker under Pricing to see USD, HKD, SGD, AED, GBP, CAD, PHP or INR.</p></details>
       <details class="q rv"><summary>When does the next cohort start?</summary><p>January 2027. All three Short Courses and the Mini start in January 2027; message Aka on WhatsApp for your cohort's exact first session. In Hong Kong, the 4-week Build Your Own AI App course starts Wed 17 February 2027.</p></details>
       <details class="q rv"><summary>How long does the early-bird price last?</summary><p>Early-bird pricing applies to the January 2027 cohorts while seats last. Your refund rights are the same either way.</p></details>
       <details class="q rv"><summary>Which track should I pick?</summary><p>AI for Founders if you want to sell an AI offer or run your company leaner. AI for Automation if you want to win back hours in your current job. Cyber if you want a new, well-paid security skill and paid gigs after. Still unsure? Take the quiz above or message Aka on WhatsApp.</p></details>
@@ -1374,7 +1374,9 @@ document.documentElement.classList.add('js');
   if (D.INR) Object.keys(PRICES).forEach(function(k){ if (D.INR[k]) { PRICES[k].early.INR = D.INR[k].early; PRICES[k].was.INR = D.INR[k].was; } });
   function savePct(type, c){ return Math.round((1 - PRICES[type].early[c] / PRICES[type].was[c]) * 100); }
   function money(ccy, n){ return FMT[ccy] + n.toLocaleString('en-US'); }
-  var ccy = 'USD';
+  var ccy = 'USD', ccyPicked = false;
+  // The Hong Kong course is priced in HKD: never headline it in US$ unless the visitor picked USD.
+  function dispCcy(t, c){ c = c || ccy; return (t === 'avi_course' && c === 'USD' && !ccyPicked) ? 'HKD' : c; }
   // Default currency from the visitor's time zone; anything unknown stays USD.
   try {
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -1385,22 +1387,28 @@ document.documentElement.classList.add('js');
     // India: an en-IN browser language also means INR.
     if ((navigator.languages || [navigator.language || '']).concat([Intl.DateTimeFormat().resolvedOptions().locale || '']).some(function(l){ return /^en-IN$/i.test(l); })) ccy = 'INR';
     // A page can force a currency (the /india/ page) and ?ccy=INR works for links and previews.
-    var forced = (new URLSearchParams(location.search).get('ccy') || document.documentElement.getAttribute('data-ccy') || '').toUpperCase();
-    if (FMT[forced]) ccy = forced;
+    // Page default (the HK course page is HKD, /india/ is INR), then the visitor's own pick, then ?ccy=.
+    var pageCcy = (document.documentElement.getAttribute('data-ccy') || '').toUpperCase();
+    if (FMT[pageCcy]) ccy = pageCcy;
+    var stored = ''; try { stored = (localStorage.getItem('luCcy') || '').toUpperCase(); } catch(e2){}
+    if (FMT[stored]) { ccy = stored; ccyPicked = true; }
+    var qc = (new URLSearchParams(location.search).get('ccy') || '').toUpperCase();
+    if (FMT[qc]) { ccy = qc; ccyPicked = true; }
   } catch(e){}
   function setCcy(c){
     ccy = c;
     $$('.ccy-toggle button').forEach(function(b){ b.classList.toggle('on', b.dataset.ccy === c); });
     Object.keys(PRICES).forEach(function(t){
-      var P = PRICES[t]; if (P.early[c] == null) return;
+      var P = PRICES[t], c0 = c; c = dispCcy(t, c0); if (P.early[c] == null) { c = c0; return; }
       $$('[data-p="' + t + '"]').forEach(function(el){ el.textContent = money(c, P.early[c]); });
       $$('[data-p="' + t + '-was"]').forEach(function(el){ el.textContent = money(c, P.was[c]); });
       $$('[data-p="' + t + '-off"]').forEach(function(el){ el.textContent = '-' + money(c, P.was[c] - P.early[c]); });
       $$('[data-save="' + t + '"]').forEach(function(el){ el.textContent = 'Early bird · save ' + savePct(t, c) + '%'; });
+      c = c0;
     });
     if ($('#ccyNote')) $('#ccyNote').textContent = c === 'INR' ? 'Prices shown in INR. Enrol on WhatsApp to pay in rupees.' : 'Prices shown in ' + c + (c === 'USD' ? '.' : ', rounded from USD. You pay in the currency you choose.');
   }
-  $$('.ccy-toggle button').forEach(function(b){ b.addEventListener('click', function(){ setCcy(b.dataset.ccy); }); });
+  $$('.ccy-toggle button').forEach(function(b){ b.addEventListener('click', function(){ ccyPicked = true; try { localStorage.setItem('luCcy', b.dataset.ccy); } catch(e){} setCcy(b.dataset.ccy); }); });
   setCcy(ccy);
 
   /* ---------- cohort urgency: seats left + days to start ---------- */
@@ -1465,11 +1473,11 @@ document.documentElement.classList.add('js');
   function priceKey(k){ return WA_TRACK[k] ? k : (/_mini$/.test(k) ? 'mini' : 'short'); }
   function waText(k){
     var tk = WA_TRACK[k] ? k : trackKey(k || '');
-    var p = function(t){ var P = PRICES[t]; return money(ccy, P.early[ccy] != null ? P.early[ccy] : P.early.USD); };
+    var p = function(t){ var P = PRICES[t], c = dispCcy(t); return P.early[c] != null ? money(c, P.early[c]) : money('USD', P.early.USD); };
     var pay = ccy === 'INR' ? ' Can I pay in rupees?' : ' Please send me the booking details.';
     if (!tk) return "Hi Aka! I'd like to enrol in a LevelUp course. Prices in " + ccy + ': Mini ' + p('mini') + ', Short Course ' + p('short') + '. Which one fits me?' + pay;
     var name = WA_TRACK[tk] || ('the ' + TRACK_NAME[tk]);
-    return "Hi Aka! I'd like to enrol in " + name + ' at ' + p(priceKey(tk)) + ' (' + ccy + ').' + pay;
+    return "Hi Aka! I'd like to enrol in " + name + ' at ' + p(priceKey(tk)) + ' (' + dispCcy(priceKey(tk)) + ').' + pay;
   }
   function waUrl(k){ return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText(k)); }
   function enrol(opts, nav){

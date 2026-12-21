@@ -5,8 +5,8 @@
 (function(){
   var FMT = { USD:'US$', HKD:'HK$', SGD:'S$', AED:'AED ', GBP:'£', CAD:'C$', PHP:'₱', INR:'₹' };
   var PRICES = {
-    mini:  { early:{USD:99,HKD:799,SGD:129,AED:369,GBP:79,CAD:139,PHP:5799},          was:{USD:150,HKD:1199,SGD:199,AED:549,GBP:119,CAD:209,PHP:8699} },
-    short: { early:{USD:1000,HKD:7800,SGD:1349,AED:3690,GBP:799,CAD:1399,PHP:57999},  was:{USD:1500,HKD:11700,SGD:1999,AED:5499,GBP:1199,CAD:2099,PHP:86999} }
+    mini:  { early:{USD:99,SGD:129,AED:369,GBP:79,CAD:139,PHP:5799},          was:{USD:150,SGD:199,AED:549,GBP:119,CAD:209,PHP:8699} },
+    short: { early:{USD:1000,SGD:1349,AED:3690,GBP:799,CAD:1399,PHP:57999},  was:{USD:1500,SGD:1999,AED:5499,GBP:1199,CAD:2099,PHP:86999} }
   };
   var D = window.LU_PRICES || {};
   if (D.AVI && D.AVI.avi_course) PRICES.avi_course = { early:Object.assign({}, D.AVI.avi_course.early), was:Object.assign({}, D.AVI.avi_course.was) };
@@ -23,6 +23,7 @@
     var st = ''; try { st = (localStorage.getItem('luCcy') || '').toUpperCase(); } catch(e){}
     if (FMT[st]) { ccy = st; picked = true; }
     var q = (new URLSearchParams(location.search).get('ccy') || '').toUpperCase(); if (FMT[q]) { ccy = q; picked = true; }
+    if (PRICES.short.early[ccy] == null) { ccy = 'USD'; picked = false; }
   } catch(e){}
   function money(c, n){ return FMT[c] + n.toLocaleString('en-US'); }
   function set(c){

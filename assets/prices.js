@@ -1,16 +1,10 @@
 /* LevelUp prices. Every page reads this one file. */
 window.LU_PRICES = {
-  /* India, in rupees. */
-  INR: {
-    mini:       { early: 4999,  was: 7999 },
-    short:      { early: 49999, was: 79999 },
-    avi_course: { early: 49999, was: 49999 }   /* single price */
+  /* AI for Automation and AI for Founders: 4 weeks, live online. Early-bird price, then regular. */
+  course: {
+    early: { USD: 1000, SGD: 1349, AED: 3690, GBP: 799, CAD: 1399, PHP: 57999, INR: 49999 },
+    was:   { USD: 1500, SGD: 1999, AED: 5499, GBP: 1199, CAD: 2099, PHP: 86999, INR: 79999 }
   },
-  /* Build and Launch Your Own AI App, Hong Kong, 4 weeks from Wed 17 Feb 2027. Single price. */
-  AVI: {
-    avi_course: {
-      early: { USD: 1000, HKD: 7800, SGD: 1349, AED: 3690, GBP: 799, CAD: 1399, PHP: 57999 },
-      was:   { USD: 1000, HKD: 7800, SGD: 1349, AED: 3690, GBP: 799, CAD: 1399, PHP: 57999 }
-    }
-  }
+  /* Build and launch your own AI app: Hong Kong, in person, priced in HKD only. */
+  hk: { HKD: 7800 }
 };

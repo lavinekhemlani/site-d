@@ -1,0 +1,71 @@
+/* LevelUp site script: nav, reveal, region, currency, WhatsApp links, countdown, sticky bar. */
+(function(){
+  var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return document.querySelectorAll(s); };
+  var root = document.documentElement;
+
+  /* nav */
+  var mb = $('.menu-btn'), dr = $('#drawer'), hdr = $('header');
+  if (mb && dr) {
+    mb.addEventListener('click', function(){ dr.style.top = hdr.getBoundingClientRect().bottom + 'px'; var o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
+    dr.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ dr.classList.remove('open'); document.body.style.overflow = ''; }); });
+  }
+  $$('.dd').forEach(function(d){
+    var b = d.querySelector('.dd-b');
+    b.addEventListener('click', function(e){ e.stopPropagation(); var o = d.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+    document.addEventListener('click', function(e){ if (!d.contains(e.target)) { d.classList.remove('open'); b.setAttribute('aria-expanded', false); } });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') d.classList.remove('open'); });
+  });
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin:'0px 0px -6% 0px' }) : null;
+  $$('.rv').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+
+  /* currency: online courses only. The Hong Kong course is always HK$7,800. */
+  var P = (window.LU_PRICES || {}).course || { early:{USD:1000}, was:{USD:1500} };
+  var HK = ((window.LU_PRICES || {}).hk || {}).HKD || 7800;
+  var FMT = { USD:'US$', SGD:'S$', AED:'AED ', GBP:'£', CAD:'C$', PHP:'₱', INR:'₹' };
+  function money(c, n){ return FMT[c] + n.toLocaleString('en-US'); }
+  var ccy = 'USD';
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    var TZ = { 'Asia/Singapore':'SGD', 'Asia/Dubai':'AED', 'Asia/Manila':'PHP', 'Europe/London':'GBP', 'America/Toronto':'CAD', 'America/Vancouver':'CAD',
+               'America/Edmonton':'CAD', 'America/Winnipeg':'CAD', 'America/Halifax':'CAD', 'Asia/Kolkata':'INR', 'Asia/Calcutta':'INR' };
+    if (TZ[tz]) ccy = TZ[tz];
+    if (root.classList.contains('is-in')) ccy = 'INR';
+    var st = ''; try { st = (localStorage.getItem('luCcy') || '').toUpperCase(); } catch(e){}
+    if (FMT[st]) ccy = st;
+    var q = (new URLSearchParams(location.search).get('ccy') || '').toUpperCase(); if (FMT[q]) ccy = q;
+    var pg = (root.getAttribute('data-ccy') || '').toUpperCase(); if (FMT[pg]) ccy = pg;
+  } catch(e){}
+  function setCcy(c){
+    ccy = c;
+    $$('.ccy-toggle button').forEach(function(b){ b.classList.toggle('on', b.dataset.ccy === c); b.setAttribute('aria-pressed', b.dataset.ccy === c); });
+    $$('[data-p="course"]').forEach(function(el){ el.textContent = money(c, P.early[c]); });
+    $$('[data-p="course-was"]').forEach(function(el){ el.textContent = money(c, P.was[c]); });
+    $$('[data-ccy-name]').forEach(function(el){ el.textContent = c; });
+    waLinks();
+  }
+
+  /* WhatsApp: every button opens a message that names the course and its price. */
+  var WA = 'https://wa.me/16728553515?text=';
+  function waText(a){
+    var k = a.dataset.wa, co = a.dataset.cohort ? ', ' + a.dataset.cohort + ' cohort' : '';
+    if (k === 'hk') return "Hi LevelUp, I'd like to book Build and Launch Your Own AI App in Hong Kong (in person, starts 2 February) at HK$" + HK.toLocaleString('en-US') + '. Please send me the booking details.';
+    if (k === 'automation') return "Hi LevelUp, I'd like to join AI for Automation (4 weeks live online, starts January 2027" + co + ') at ' + money(ccy, P.early[ccy]) + '. Please send me the booking details.';
+    if (k === 'pick') return "Hi LevelUp, which course fits me?";
+    return "Hi LevelUp, I have a question about your courses.";
+  }
+  function waLinks(){ $$('[data-wa]').forEach(function(a){ a.href = WA + encodeURIComponent(waText(a)); a.target = '_blank'; a.rel = 'noopener'; }); }
+
+  $$('.ccy-toggle button').forEach(function(b){ b.addEventListener('click', function(){ try { localStorage.setItem('luCcy', b.dataset.ccy); } catch(e){} setCcy(b.dataset.ccy); }); });
+  setCcy(FMT[ccy] ? ccy : 'USD');
+
+  /* countdown to the Hong Kong course: 2 February 2027, 7:30pm HKT */
+  var days = Math.ceil((new Date('2027-02-02T19:30:00+08:00') - new Date()) / 864e5);
+  $$('[data-countdown]').forEach(function(el){ el.textContent = days > 1 ? days + ' days to go' : '1 day to go'; if (days < 1 && el.parentNode) el.parentNode.style.display = 'none'; });
+
+  /* sticky bar after the hero */
+  var sbar = $('#sbar');
+  function onScroll(){ var h = $$('.hx'), top = 0; h.forEach(function(x){ if (x.offsetHeight) top = x.offsetHeight; }); sbar.classList.toggle('on', window.scrollY > (top || 400) - 100); }
+  if (sbar) { window.addEventListener('scroll', onScroll, { passive:true }); onScroll(); }
+})();

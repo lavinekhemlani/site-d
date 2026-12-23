@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index,follow">
-<meta name="description" content="Live AI courses. AI for Automation, 4 weeks live online from January 2027. In Hong Kong: build and launch your own AI app, in person from 2 February.">
+<meta name="description" content="Live AI and cyber courses. AI for Automation and Cyber, 4 weeks live online from January 2027. In Hong Kong: build and launch your own AI app, in person from 2 February.">
 <meta property="og:title" content="LevelUp: live AI courses, online and in Hong Kong">
-<meta property="og:description" content="Live AI courses. AI for Automation, 4 weeks live online from January 2027. In Hong Kong: build and launch your own AI app, in person from 2 February.">
+<meta property="og:description" content="Live AI and cyber courses. AI for Automation and Cyber, 4 weeks live online from January 2027. In Hong Kong: build and launch your own AI app, in person from 2 February.">
 <meta property="og:url" content="https://levellup.co/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LevelUp">
 <meta property="og:image" content="https://levellup.co/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LevelUp: live AI courses, online and in Hong Kong">
-<meta name="twitter:description" content="Live AI courses. AI for Automation, 4 weeks live online from January 2027. In Hong Kong: build and launch your own AI app, in person from 2 February.">
+<meta name="twitter:description" content="Live AI and cyber courses. AI for Automation and Cyber, 4 weeks live online from January 2027. In Hong Kong: build and launch your own AI app, in person from 2 February.">
 <meta name="twitter:image" content="https://levellup.co/og.jpg?v=2">
 <link rel="canonical" href="https://levellup.co/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF5B2E'/%3E%3Cpath d='M20 20L36 32L20 44' fill='none' stroke='%230E0E0C' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 20L44 32L34 44' fill='none' stroke='%230E0E0C' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -697,6 +697,19 @@ html.is-in .not-in{display:none!important}
 .mt6.m3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:800px){.mt6.m3{grid-template-columns:1fr}}
 .wa-btn span{white-space:nowrap}
+
+/* ===== Cyber, Jobs and locations back (23 Dec 2026) ===== */
+.ddp.ddp3{width:min(900px,94vw);grid-template-columns:repeat(3,minmax(0,1fr))}
+html.is-hk .ddp.ddp3{width:min(320px,94vw);grid-template-columns:1fr}
+.mt6.m4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.mt6.m4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mt6.m4{grid-template-columns:1fr}}
+.cohorts.c5{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.cohorts.c5{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cohorts.c5{grid-template-columns:1fr}}
+.cc .dt small{display:block;font:500 13.5px/1.4 var(--body);letter-spacing:0;color:var(--muted);margin-top:6px}
+.cc .tlink{margin-top:auto}
+@media(max-width:1180px) and (min-width:981px){.links{gap:18px}}
 </style>
 <script>
 /* ---- Ads tracking. Paste IDs to switch on; empty = nothing loads. ---- */
@@ -742,12 +755,13 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
     <a href="./" class="logo" aria-label="LevelUp home">LevelUp</a>
     <nav class="links" aria-label="Main">
       <div class="dd"><button type="button" class="dd-b" aria-haspopup="true" aria-expanded="false">Courses <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1.5l5 5 5-5"/></svg></button>
-        <div class="ddp ddp2" role="menu">
+        <div class="ddp ddp3" role="menu">
           <div class="ddc not-hk"><a class="ddh" href="automation/"><span class="ddi">⚙️</span>AI for Automation</a><p>Automate the busywork in your job. 4 weeks, live online.</p></div>
+          <div class="ddc not-hk"><a class="ddh" href="cyber/"><span class="ddi">🛡️</span>Cyber</a><p>Cybersecurity and AI security. Hack the Bot, then defend it.</p></div>
           <div class="ddc"><a class="ddh" href="build-your-ai-app/"><span class="ddi">🇭🇰</span>Build and launch your own AI app</a><p>In person in Hong Kong. Starts 2 February.</p></div>
         </div>
       </div>
-      <a href="about/">About</a><a href="./#faq">FAQ</a><a href="blog/">Blog</a>
+      <a href="about/">About</a><a href="./#faq">FAQ</a><a href="jobs/" class="navjobs">Jobs <em>~$100/hr</em></a><a href="blog/">Blog</a>
     </nav>
     <div class="nav-r"><a href="#" class="btn btn-y wa-btn hide-m hk-only" data-wa="hk"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a><a href="#" class="btn btn-y wa-btn hide-m not-hk" data-wa="automation"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button></div>
@@ -755,8 +769,8 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
 </header>
 <div class="drawer" id="drawer">
   <p class="dr-h">Courses</p>
-  <div class="dr-sub"><a href="automation/" class="not-hk">⚙️ AI for Automation</a><a href="build-your-ai-app/">🇭🇰 Build and launch your own AI app</a></div>
-  <a href="about/">About</a><a href="./#faq">FAQ</a><a href="blog/">Blog</a>
+  <div class="dr-sub"><a href="automation/" class="not-hk">⚙️ AI for Automation</a><a href="cyber/" class="not-hk">🛡️ Cyber</a><a href="build-your-ai-app/">🇭🇰 Build and launch your own AI app</a></div>
+  <a href="about/">About</a><a href="./#faq">FAQ</a><a href="jobs/">Jobs <em class="drjobs">~$100/hr</em></a><a href="blog/">Blog</a>
 </div>
 
 <main>
@@ -781,7 +795,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
     <div class="rv" style="padding-bottom:30px">
       <p class="eyebrow">Live AI courses · online and in Hong Kong</p>
       <h1>you direct the AI. <span class="y">it does the work</span>.</h1>
-      <p class="lead">Two live, 4-week courses. Online: automate the busywork in your job. In Hong Kong: build and launch your own AI app.</p>
+      <p class="lead">Three live, 4-week courses. Online: automate the busywork in your job, or learn cybersecurity and AI security. In Hong Kong: build and launch your own AI app.</p>
       <p class="cdn"><span>Next cohort starts January 2027</span></p>
       <p class="hrs">AI for Automation · 4 weeks live online · <s data-p="course-was">US$1,500</s> <span data-p="course">US$1,000</span></p>
       <div class="cta-row"><a href="#" class="btn btn-y wa-btn" data-wa="automation"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a><a href="#courses" class="tlink">See the courses</a></div>
@@ -858,18 +872,25 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
 <section id="courses" class="not-hk">
   <div class="wrap">
     <p class="eyebrow rv">Courses</p>
-    <h2 class="rv">two courses. one goal: ship it.</h2>
+    <h2 class="rv">three courses, all live.</h2>
     <div class="ccy-toggle rv" role="group" aria-label="Currency">
       <button type="button" data-ccy="USD">USD</button><button type="button" data-ccy="SGD">SGD</button><button type="button" data-ccy="AED">AED</button><button type="button" data-ccy="GBP">GBP</button><button type="button" data-ccy="CAD">CAD</button><button type="button" data-ccy="PHP">PHP</button><button type="button" data-ccy="INR">INR</button>
     </div>
     <p class="ccy-note rv">Prices shown in <span data-ccy-name>USD</span>.</p>
-    <div class="clist c2">
+    <div class="clist">
       <div class="cl y rv">
         <span class="ic">⚙️</span><p class="cl-k">Live online · Asia, the Americas and India</p><h3>AI for Automation</h3>
         <p>Automate real work in your job with n8n, Zapier, Make and Claude, and win back hours every week.</p>
         <div class="toolrow"><span>n8n</span><span>Zapier</span><span>Make</span><span>Claude</span></div>
         <ul class="cl-p"><li><span>4 weeks live · starts January 2027</span><b><s data-p="course-was">US$1,500</s> <span data-p="course">US$1,000</span></b></li></ul>
         <div class="cl-a"><a href="#" class="btn btn-k wa-btn" data-wa="automation"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a><a class="tlink" href="automation/">Course details</a></div>
+      </div>
+      <div class="cl k rv">
+        <span class="ic">🛡️</span><p class="cl-k">Live online · for career switchers and side income</p><h3>Cyber</h3>
+        <p>Cybersecurity and AI security, hands on. Hack the Bot, learn to defend it, earn a certificate in 4 weeks and access paid security gigs.</p>
+        <div class="toolrow"><span>AI red-teaming</span><span>ethical hacking</span><span>cloud</span></div>
+        <ul class="cl-p"><li><span>4 weeks live · starts January 2027</span><b><s data-p="course-was">US$1,500</s> <span data-p="course">US$1,000</span></b></li></ul>
+        <div class="cl-a"><a href="#" class="btn btn-y wa-btn" data-wa="cyber"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a><a class="tlink" href="cyber/">Course details</a></div>
       </div>
       <div class="cl rv">
         <span class="ic">🇭🇰</span><p class="cl-k">In person · Central Hong Kong</p><h3>Build and launch your own AI app</h3>
@@ -882,15 +903,31 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
   </div>
 </section>
 
+<section class="band not-hk" id="cohorts">
+  <div class="wrap">
+    <p class="eyebrow rv">Upcoming cohorts</p>
+    <h2 class="rv">pick your cohort.</h2>
+    <p class="lead rv" style="margin-top:14px;max-width:52ch">Pick the cohort that fits your time zone. Seats are capped so every session stays live and hands-on.</p>
+    <div class="cohorts c5">
+      <div class="cc rv"><span class="seats hot">24 seats</span><span class="rg">🌏 Asia, online · AI for Automation</span><span class="dt">Starts January 2027</span><span class="meta">Tue 7:30 to 9:30pm + Sat 10:30am to 12:30pm SGT · optional AMA Thu 7:30 to 9:30pm SGT</span><a href="#" class="btn btn-k wa-btn" data-wa="automation" data-cohort="Asia"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a></div>
+      <div class="cc rv"><span class="seats hot">24 seats</span><span class="rg">🌎 Americas, online · AI for Automation</span><span class="dt">Starts January 2027</span><span class="meta">Tue 7:30 to 9:30pm + Sat 10:30am to 12:30pm ET · optional AMA Thu 7:30 to 9:30pm ET</span><a href="#" class="btn btn-k wa-btn" data-wa="automation" data-cohort="Americas"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a></div>
+      <div class="cc rv"><span class="seats hot">Joins the Asia cohort</span><span class="rg">🇮🇳 India, online · AI for Automation</span><span class="dt">Starts January 2027</span><span class="meta">Tue 5:00 to 7:00pm + Sat 8:00 to 10:00am IST · <span data-p-fix="INR">₹49,999</span></span><a href="#" class="btn btn-k wa-btn" data-wa="automation" data-cohort="India (IST)" data-wa-ccy="INR"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a></div>
+      <div class="cc rv"><span class="seats hot">Live online</span><span class="rg">🛡️ Online · Cyber</span><span class="dt">Starts January 2027</span><span class="meta">Tuesdays 7:30 to 9:30pm and Saturdays 10:30am to 12:30pm, plus a Thursday 7:30 to 9:30pm AMA</span><a href="#" class="btn btn-k wa-btn" data-wa="cyber"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a></div>
+      <div class="cc rv"><span class="seats hot">Hong Kong · in person</span><span class="rg">🇭🇰 Central Hong Kong · Build and launch your own AI app</span><span class="dt">Starts 2 February<small>Wednesday evenings and Saturday mornings, HKT</small></span><span class="cd" data-countdown></span><span class="meta">20 hours live, in person. Demo Day early March. HK$7,800.</span><a href="#" class="btn btn-k wa-btn" data-wa="hk"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a></div>
+    </div>
+  </div>
+</section>
+
 <section class="dark not-hk" id="method">
   <div class="wrap">
     <p class="eyebrow rv">How it works</p>
     <h2 class="rv">built around finishing.</h2>
     <p class="lead rv" style="margin-top:16px">Live sessions, 24 seats and a week-4 deadline. That's how people finish.</p>
-    <div class="mt6 m3">
+    <div class="mt6 m4">
       <div class="mt rv"><img src="img/live-1.jpg" alt="A professional in a live video session" loading="lazy"><div class="mt-b"><h3>Live, not recorded</h3><p>Every session is taught live. Replays are the backup.</p></div></div>
       <div class="mt rv"><img src="img/cohort-1.jpg" alt="A small group working together at a table with laptops" loading="lazy"><div class="mt-b"><h3>A cohort that pushes you</h3><p>24 seats at most, so every question gets answered.</p></div></div>
       <div class="mt rv"><img src="img/build-1.jpg" alt="Hands typing on a laptop, building a project" loading="lazy"><div class="mt-b"><h3>Ship something real</h3><p>A live automation in your job, or a live app, by week 4.</p></div></div>
+      <div class="mt rv"><img src="img/guarantee-1.jpg" alt="Two people shaking hands" loading="lazy"><div class="mt-b"><h3>Paid work after</h3><p>Graduates get access to paid gigs through <a href="jobs/">LevelUp Jobs</a>.</p></div></div>
     </div>
   </div>
 </section>
@@ -911,17 +948,18 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
     <p class="eyebrow rv">Questions</p>
     <h2 class="rv">before you book.</h2>
     <div class="faq">
-      <details class="q rv not-hk"><summary>How much does it cost?</summary><p>AI for Automation is <span data-p="course">US$1,000</span> for the January 2027 cohort (regular price <span data-p="course-was">US$1,500</span>). Build and launch your own AI app, in person in Hong Kong, is HK$7,800.</p></details>
+      <details class="q rv not-hk"><summary>How much does it cost?</summary><p>AI for Automation and Cyber are each <span data-p="course">US$1,000</span> for the January 2027 cohort (regular price <span data-p="course-was">US$1,500</span>). Build and launch your own AI app, in person in Hong Kong, is HK$7,800.</p></details>
       <details class="q rv hk-only"><summary>How much does it cost?</summary><p>HK$7,800 for the 4-week course. The one paid tool you need is Google AI Pro, about HK$158 a month.</p></details>
-      <details class="q rv not-hk"><summary>When does it start?</summary><p>AI for Automation starts in January 2027. Build and launch your own AI app starts on 2 February 2027 in Hong Kong.</p></details>
+      <details class="q rv not-hk"><summary>When does it start?</summary><p>AI for Automation and Cyber start in January 2027. Build and launch your own AI app starts on 2 February 2027 in Hong Kong.</p></details>
       <details class="q rv hk-only"><summary>When does it start?</summary><p>4 weeks of sessions from 2 February, with a break for Lunar New Year (6 to 9 Feb). Demo Day early March. Sessions run on Wednesday evenings and Saturday mornings, HKT.</p></details>
-      <details class="q rv not-hk"><summary>When are the live sessions?</summary><p>AI for Automation: Tuesdays 7:30 to 9:30pm and Saturdays 10:30am to 12:30pm, local to your cohort (SGT for Asia, ET for the Americas). India joins the Asia cohort: Tuesdays 5:00 to 7:00pm and Saturdays 8:00 to 10:00am IST. Replays if you miss one.</p></details>
-      <details class="q rv not-hk"><summary>Do I need to know how to code?</summary><p>No. Both courses are built for professionals, not engineers.</p></details>
+      <details class="q rv not-hk"><summary>When are the live sessions?</summary><p>AI for Automation: Tuesdays 7:30 to 9:30pm and Saturdays 10:30am to 12:30pm, local to your cohort (SGT for Asia, ET for the Americas). India joins the Asia cohort: Tuesdays 5:00 to 7:00pm and Saturdays 8:00 to 10:00am IST. Cyber: Tuesdays 7:30 to 9:30pm and Saturdays 10:30am to 12:30pm, plus a Thursday AMA. Replays if you miss one.</p></details>
+      <details class="q rv not-hk"><summary>Do I need to know how to code?</summary><p>No. Every course is built for professionals, not engineers.</p></details>
       <details class="q rv hk-only"><summary>Do I need to know how to code?</summary><p>No. The AI writes the code and you direct it.</p></details>
-      <details class="q rv not-hk"><summary>Is there a certificate?</summary><p>Yes. AI for Automation ends with a shareable certificate. Build and launch your own AI app ends with Demo Day, a validation scorecard and code you own.</p></details>
+      <details class="q rv not-hk"><summary>Is there a certificate?</summary><p>Yes. AI for Automation and Cyber end with a shareable certificate. Build and launch your own AI app ends with Demo Day, a validation scorecard and code you own.</p></details>
       <details class="q rv"><summary>What's the refund policy?</summary><p>Full refund up to the halfway point of your course. See the <a href="refund/">refund policy</a>.</p></details>
       <details class="q rv"><summary>How can I pay?</summary><p>Card or bank transfer, and FPS in Hong Kong. Company invoices are available.</p></details>
       <details class="q rv"><summary>Is this subsidised?</summary><p>No. Paid, independent, small cohorts.</p></details>
+      <details class="q rv"><summary>What is LevelUp Jobs?</summary><p>Paid, hourly gigs for graduates, from AI automation builds to security testing. See the <a href="jobs/">Jobs page</a>.</p></details>
     </div>
   </div>
 </section>
@@ -958,9 +996,9 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
   <div class="wrap">
     <div class="fgrid">
       <div><a href="./" class="logo" style="color:var(--ink)">LevelUp</a>
-        <p style="color:var(--muted);margin-top:14px;max-width:32ch;font-size:15.5px">Live AI courses, online and in Hong Kong.</p></div>
-      <div><h4>Courses</h4><ul><li class="not-hk"><a href="automation/">AI for Automation</a></li><li><a href="build-your-ai-app/">Build and launch your own AI app (Hong Kong)</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="about/">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="blog/">Blog</a></li></ul></div>
+        <p style="color:var(--muted);margin-top:14px;max-width:32ch;font-size:15.5px">Live AI and cyber courses, online and in Hong Kong.</p></div>
+      <div><h4>Courses</h4><ul><li class="not-hk"><a href="automation/">AI for Automation</a></li><li class="not-hk"><a href="cyber/">Cyber</a></li><li><a href="build-your-ai-app/">Build and launch your own AI app (Hong Kong)</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about/">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="jobs/">Jobs</a></li><li><a href="blog/">Blog</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="privacy/">Privacy</a></li><li><a href="terms/">Terms</a></li><li><a href="refund/">Refunds</a></li></ul></div>
     </div>
     <div class="legal"><p>© 2026 LevelUp Technologies Limited. Contact: <a href="mailto:team@levellup.co">team@levellup.co</a>.</p></div>

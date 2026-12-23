@@ -43,6 +43,7 @@
     $$('[data-p="course"]').forEach(function(el){ el.textContent = money(c, P.early[c]); });
     $$('[data-p="course-was"]').forEach(function(el){ el.textContent = money(c, P.was[c]); });
     $$('[data-ccy-name]').forEach(function(el){ el.textContent = c; });
+    $$('[data-p-fix]').forEach(function(el){ var f = el.getAttribute('data-p-fix'); if (FMT[f]) el.textContent = money(f, (el.getAttribute('data-p-kind') === 'was' ? P.was : P.early)[f]); });
     waLinks();
   }
 
@@ -50,8 +51,14 @@
   var WA = 'https://wa.me/16728553515?text=';
   function waText(a){
     var k = a.dataset.wa, co = a.dataset.cohort ? ', ' + a.dataset.cohort + ' cohort' : '';
+    var c = FMT[a.dataset.waCcy] ? a.dataset.waCcy : ccy;
     if (k === 'hk') return "Hi LevelUp, I'd like to book Build and launch your own AI app in Hong Kong (in person, starts 2 February) at HK$" + HK.toLocaleString('en-US') + '. Please send me the booking details.';
-    if (k === 'automation') return "Hi LevelUp, I'd like to join AI for Automation (4 weeks live online, starts January 2027" + co + ') at ' + money(ccy, P.early[ccy]) + '. Please send me the booking details.';
+    if (k === 'automation') return "Hi LevelUp, I'd like to join AI for Automation (4 weeks live online, starts January 2027" + co + ') at ' + money(c, P.early[c]) + '. Please send me the booking details.';
+    if (k === 'cyber') return "Hi LevelUp, I'd like to join Cyber (4 weeks live online, starts January 2027) at " + money(c, P.early[c]) + '. Please send me the booking details.';
+    if (k === 'ask-cyber') return "Hi LevelUp, I have a question about Cyber.";
+    if (k === 'htb') return "Hi LevelUp, please tell me when the next Hack the Bot night is.";
+    if (k === 'jobs') return "Hi LevelUp, I'd like to hear about LevelUp Jobs.";
+    if (k === 'hire') return "Hi LevelUp, I'm hiring and would like to hear about LevelUp graduates.";
     if (k === 'pick') return "Hi LevelUp, which course fits me?";
     if (k === 'ask-hk') return "Hi LevelUp, I have a question about Build and launch your own AI app in Hong Kong.";
     if (k === 'ask-auto') return "Hi LevelUp, I have a question about AI for Automation.";

@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://levellup.co/jobs/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF5B2E'/%3E%3Cpath d='M20 20L36 32L20 44' fill='none' stroke='%230E0E0C' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 20L44 32L34 44' fill='none' stroke='%230E0E0C' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>LevelUp Jobs: paid AI and cyber gigs for graduates</title>
-<script>(function(){var r=document.documentElement,q='',tz='',l='';try{q=new URLSearchParams(location.search).get('region')||'';tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';l=(navigator.languages||[navigator.language||'']).concat([Intl.DateTimeFormat().resolvedOptions().locale||'']).join(',')}catch(e){}
+<script>(function(){var r=document.documentElement,q='',tz='',l='';try{q=new URLSearchParams(location.search).get('region')||'';if(!q){try{q=localStorage.getItem('lu_region')||''}catch(e){}}tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';l=(navigator.languages||[navigator.language||'']).concat([Intl.DateTimeFormat().resolvedOptions().locale||'']).join(',')}catch(e){}
 var hk=/^Asia\/(Hong_Kong|Macau)$/.test(tz),ind=/^Asia\/(Kolkata|Calcutta)$/.test(tz)||/(^|,)en-IN(,|$)/i.test(l);
 if(q==='hk'){hk=true;ind=false}else if(q==='in'){ind=true;hk=false}else if(q==='online'){hk=false;ind=false}
 if(hk)r.classList.add('is-hk');else if(ind)r.classList.add('is-in');})();</script>
@@ -710,6 +710,7 @@ html.is-hk .ddp.ddp3{width:min(320px,94vw);grid-template-columns:1fr}
 .cc .dt small{display:block;font:500 13.5px/1.4 var(--body);letter-spacing:0;color:var(--muted);margin-top:6px}
 .cc .tlink{margin-top:auto}
 @media(max-width:1180px) and (min-width:981px){.links{gap:18px}}
+.locpick{position:relative;display:inline-flex;align-items:center;margin-right:10px}.locpick .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.locpick select{appearance:none;-webkit-appearance:none;font:600 14.5px var(--body);color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230E0E0C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/10px;border:1.5px solid var(--line);border-radius:999px;padding:9px 32px 9px 14px;cursor:pointer}.locpick select:hover{border-color:var(--ink)}
 </style>
 <style>
 
@@ -801,7 +802,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
       </div>
       <a href="../about/">About</a><a href="../#faq">FAQ</a><a href="../jobs/" class="navjobs">Jobs <em>~$100/hr</em></a><a href="../blog/">Blog</a>
     </nav>
-    <div class="nav-r"><a href="#" class="btn btn-y wa-btn hide-m" data-wa="jobs"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Get matched</span></a>
+    <div class="nav-r"><label class="locpick" title="Your location"><span class="sr">Your location</span><select aria-label="Your location" onchange="try{localStorage.setItem('lu_region',this.value)}catch(e){};var u=new URL(location.href);u.searchParams.set('region',this.value);location.href=u.toString()"><option value="online">🌏 Online</option><option value="in">🇮🇳 India</option><option value="hk">🇭🇰 Hong Kong</option></select></label><a href="#" class="btn btn-y wa-btn hide-m" data-wa="jobs"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Get matched</span></a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button></div>
   </div>
 </header>
@@ -909,5 +910,5 @@ document.querySelectorAll('.filters button').forEach(function(b){b.addEventListe
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="wa-ico" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></defs></svg>
 <script src="../assets/prices.js"></script>
 <script src="../assets/site.js"></script>
-</body>
+<script>(function(){var r=document.documentElement,v=r.classList.contains('is-hk')?'hk':r.classList.contains('is-in')?'in':'online';document.querySelectorAll('.locpick select').forEach(function(s){s.value=v})})();</script></body>
 </html>

@@ -69,6 +69,20 @@
   $$('.ccy-toggle button').forEach(function(b){ b.addEventListener('click', function(){ try { localStorage.setItem('luCcy', b.dataset.ccy); } catch(e){} setCcy(b.dataset.ccy); }); });
   setCcy(FMT[ccy] ? ccy : 'USD');
 
+  /* Location picker: country sets the view (Hong Kong in person, India, online) and the currency. Saved, then reload. */
+  var LOC = { HK:['🇭🇰','Hong Kong','USD'], SG:['🇸🇬','Singapore','SGD'], AE:['🇦🇪','UAE','AED'], IN:['🇮🇳','India','INR'], PH:['🇵🇭','Philippines','PHP'], GB:['🇬🇧','United Kingdom','GBP'], US:['🇺🇸','United States','USD'], CA:['🇨🇦','Canada','CAD'], XX:['🌐','Elsewhere','USD'] };
+  var TZL = { 'Asia/Hong_Kong':'HK', 'Asia/Macau':'HK', 'Asia/Singapore':'SG', 'Asia/Dubai':'AE', 'Asia/Kolkata':'IN', 'Asia/Calcutta':'IN', 'Asia/Manila':'PH', 'Europe/London':'GB', 'America/Toronto':'CA', 'America/Vancouver':'CA', 'America/Edmonton':'CA', 'America/Winnipeg':'CA', 'America/Halifax':'CA' };
+  var loc = ''; try { loc = localStorage.getItem('luLoc') || ''; } catch(e){}
+  if (!LOC[loc]) { var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){} loc = TZL[z] || (/^America\//.test(z) ? 'US' : ''); }
+  if (root.classList.contains('is-hk')) loc = 'HK'; else if (root.classList.contains('is-in')) loc = 'IN';
+  if (LOC[loc]) { $$('[data-loc-flag]').forEach(function(el){ el.textContent = LOC[loc][0]; }); $$('[data-loc-name]').forEach(function(el){ el.textContent = LOC[loc][1]; }); }
+  $$('.loc-m button').forEach(function(b){ b.classList.toggle('on', b.dataset.loc === loc); b.addEventListener('click', function(){
+    var c = b.dataset.loc; try { localStorage.setItem('luLoc', c); localStorage.setItem('luCcy', LOC[c][2]); localStorage.setItem('lu_region', c === 'HK' ? 'hk' : c === 'IN' ? 'in' : 'online'); } catch(e){}
+    var u = new URL(location.href); u.searchParams.delete('region'); u.searchParams.delete('ccy'); location.href = u.toString();
+  }); });
+  $$('.loc-b').forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); var o = b.parentNode.classList.toggle('open'); b.setAttribute('aria-expanded', o); }); });
+  document.addEventListener('click', function(){ $$('.loc.open').forEach(function(d){ d.classList.remove('open'); }); });
+
   /* countdown to the Hong Kong course: 2 February 2027, 7:30pm HKT */
   var days = Math.ceil((new Date('2027-02-02T19:30:00+08:00') - new Date()) / 864e5);
   $$('[data-countdown]').forEach(function(el){ el.textContent = days > 1 ? days + ' days to go' : '1 day to go'; if (days < 1 && el.parentNode) el.parentNode.style.display = 'none'; });

@@ -265,15 +265,19 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 
 .wa-sec{padding-block:56px}
 .wa-card{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.5vw,32px);flex-wrap:wrap;box-shadow:0 18px 40px -28px rgba(14,14,12,.25)}
-.wa-ava{width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex:none}
+.wa-ava{width:60px;height:60px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
 .wa-ava svg{width:32px;height:32px}
 .wa-text{flex:1;min-width:220px}
 .wa-text h3{font-size:22px;margin-bottom:4px}
 .wa-text p{color:var(--ink2);font-size:15px}
-.wa-btn{background:#25D366;color:#fff;gap:10px}
-.wa-btn:hover{background:#1EBE5A}
+.wa-btn{background:var(--yellow);color:var(--ink);gap:10px}
+.wa-btn.btn-k{background:var(--ink);color:#fff}
+.wa-btn.btn-o{background:transparent;color:var(--ink)}
+.wa-btn:hover{background:#FF7A52}
+.wa-btn.btn-k:hover{background:#2A2925}
+.wa-btn.btn-o:hover{background:var(--band)}
 .wa-btn svg{width:20px;height:20px;flex:none}
-.wa-btn.is-soon{background:#E7F8EE;color:#128C4A;cursor:default;pointer-events:none}
+.wa-btn.is-soon{background:var(--yellow2);color:var(--ink);cursor:default;pointer-events:none}
 @media(max-width:600px){.wa-btn{width:100%}}
 
 .faq{margin-top:40px;display:grid;gap:10px;max-width:860px}
@@ -539,7 +543,7 @@ html:not(.is-hk) .trnums.tr2{grid-template-columns:repeat(3,minmax(0,260px))}
 .sbar .t span{color:#BDBAB0}
 .sbar .btn{height:46px;padding:0 20px;font-size:15px;flex:none}
 @media(max-width:480px){.sbar .t span.hm{display:none}}
-.wa-fab{position:fixed;right:16px;bottom:84px;z-index:41;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
+.wa-fab{position:fixed;right:16px;bottom:84px;z-index:41;width:56px;height:56px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
 .wa-fab svg{width:30px;height:30px}
 body{padding-bottom:76px}
 
@@ -714,6 +718,8 @@ html.is-hk .ddp.ddp3{width:min(320px,94vw);grid-template-columns:1fr}
 @media(max-width:1180px) and (min-width:981px){.links{gap:18px}}
 .locpick{position:relative;display:inline-flex;align-items:center;margin-right:10px}.locpick .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.locpick select{appearance:none;-webkit-appearance:none;font:600 14.5px var(--body);color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230E0E0C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/10px;border:1.5px solid var(--line);border-radius:999px;padding:9px 32px 9px 14px;cursor:pointer}.locpick select:hover{border-color:var(--ink)}
 .loc{position:relative}.loc-b{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 15px var(--body);cursor:pointer}.loc-b:hover,.loc.open .loc-b{background:rgba(255,255,255,.12)}.loc-b .fl{font-size:18px;line-height:1}.loc-b svg{opacity:.7}.loc-m{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:none;z-index:70}.loc.open .loc-m{display:block}.loc-m p{margin:6px 10px 6px;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.loc-m button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:10px;border-radius:12px;font:500 15px var(--body);color:var(--ink);cursor:pointer;text-align:left}.loc-m button:hover{background:#F3F1EA}.loc-m button.on{background:var(--ink);color:#fff}.loc-m button span{font-size:18px}.loc-m button em{margin-left:auto;font-style:normal;font-size:12.5px;opacity:.6}@media(max-width:980px){.loc-b .ln{display:none}.loc-b{padding:0 12px}}
+.logo .lx{font-weight:600;opacity:.75}
+html.is-hk .logo .lx{display:none}
 </style>
 <style>
 /* LevelUp x Zero (home only) */
@@ -754,6 +760,35 @@ html.is-hk .ddp.ddp3{width:min(320px,94vw);grid-template-columns:1fr}
 .hx.not-hk .hx-grid{align-items:center;padding-bottom:10px}
 @media(max-width:700px){.hx.not-hk{padding-bottom:20px}}
 .hx.not-hk h1{font-size:clamp(46px,7vw,86px)}
+.z-shot video{width:100%;height:auto;display:block;background:#1E1D1A}
+.z-part{position:relative;color:#fff;background:#1a120c url(img/zero/canyon.webp) center/cover no-repeat}
+.z-part:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,12,.55),rgba(14,14,12,.82))}
+.z-part .wrap{position:relative}
+.z-part .eyebrow{color:#E7E3D9}.z-part .eyebrow:before{box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.z-pg{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch;margin-top:34px}
+@media(max-width:860px){.z-pg{grid-template-columns:1fr}}
+.z-pc{background:rgba(14,14,12,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:28px}
+.z-pc .z-pl{font:800 34px var(--display);letter-spacing:-.02em}
+.z-pc .z-ps{color:#E7E3D9;margin:6px 0 16px;font-size:15.5px}
+.z-pc ul{list-style:none;display:grid;gap:8px;font-size:15.5px;color:#fff}
+.z-pc li:before{content:"→ ";color:var(--yellow)}
+.z-x{align-self:center;justify-self:center;font:800 54px var(--display);color:var(--yellow)}
+.z-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:34px}
+.z-step{grid-column:span 2;background:#fff;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.z-step:nth-child(4),.z-step:nth-child(5){grid-column:span 3}
+@media(max-width:900px){.z-steps{grid-template-columns:1fr}.z-step,.z-step:nth-child(4),.z-step:nth-child(5){grid-column:auto}}
+.z-step img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;background:var(--band)}
+.z-step p{padding:16px 18px 20px;font-weight:600;font-size:16px;display:flex;gap:10px}
+.z-step p b{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);font-size:13px}
+.z-film{margin-top:30px;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.z-film video{width:100%;height:auto;display:block}
+.z-qs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:900px){.z-qs{grid-template-columns:1fr}}
+.z-q{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.z-q blockquote{font:600 18px/1.4 var(--body);letter-spacing:-.01em}
+.z-q figcaption{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14.5px;margin-top:auto}
+.z-q img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.z-q figcaption b{color:var(--ink);display:block;font-weight:600}
 .z-note{color:var(--muted);font-size:14px;margin-top:16px;max-width:70ch}
 </style>
 <script>
@@ -797,7 +832,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
 <body>
 <header id="top">
   <div class="wrap nav">
-    <a href="./" class="logo" aria-label="LevelUp home">LevelUp</a>
+    <a href="./" class="logo" aria-label="LevelUp home">LevelUp<span class="lx"> × Zero</span></a>
     <nav class="links" aria-label="Main">
       <div class="dd"><button type="button" class="dd-b" aria-haspopup="true" aria-expanded="false">Courses <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1.5l5 5 5-5"/></svg></button>
         <div class="ddp ddp3" role="menu">
@@ -845,7 +880,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
       <p class="hrs">35 roles · 3-month programme <span data-p="career">US$1,000</span></p>
       <div class="cta-row"><a href="#" class="btn btn-y wa-btn" data-wa="zero-3m"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ico"/></svg><span>Book on WhatsApp</span></a><a href="#roles" class="tlink">See the roles</a></div>
     </div>
-    <div class="rv" style="padding-bottom:30px"><figure class="z-shot"><img src="img/zero/sim.webp" alt="A Zero job simulation: an AI manager on a video call next to the project brief" width="1400" height="788"><figcaption><span class="z-mk" aria-hidden="true"></span>Powered by Zero</figcaption></figure></div>
+    <div class="rv" style="padding-bottom:30px"><figure class="z-shot"><video src="img/zero/peek.mp4" poster="img/zero/sim.webp" autoplay muted loop playsinline preload="metadata" aria-label="A Zero job simulation: an AI manager on a video call next to the project brief" width="1400" height="788"></video><figcaption><span class="z-mk" aria-hidden="true"></span>Powered by Zero</figcaption></figure></div>
   </div>
 </section>
 
@@ -880,6 +915,18 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
   </div>
 </section>
 
+<section class="z-part not-hk" id="partnership">
+  <div class="wrap">
+    <p class="eyebrow rv">The partnership</p>
+    <h2 class="rv">LevelUp × Zero.</h2>
+    <div class="z-pg">
+      <div class="z-pc rv"><p class="z-pl">Zero</p><p class="z-ps">Founded by Navid and Nadeem Nathoo, who built TKS.</p><ul><li>AI job simulations for 35 roles</li><li>The curriculum and the platform</li><li>Job matching, and Scout (in beta)</li></ul></div>
+      <div class="z-x" aria-hidden="true">×</div>
+      <div class="z-pc rv"><p class="z-pl">LevelUp</p><p class="z-ps">From the team that helped build Xccelerate.</p><ul><li>LevelUp Experienced Mentors</li><li>Career counsellors and your cohort</li><li>The LevelUp Hiring Network</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section class="band not-hk" id="how">
   <div class="wrap">
     <p class="eyebrow rv">How it works</p>
@@ -887,8 +934,24 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
     <div class="z-how">
       <div class="rv"><img src="img/zero/role-management-consultant.webp" alt="An AI manager inside a Zero simulation" loading="lazy" style="object-position:center 22%"><div class="z-hb"><p class="z-k">Powered by Zero</p><h3>Do the real job</h3><p>Work inside a simulated company with an AI manager and team. Every project goes in your portfolio.</p></div></div>
       <div class="rv"><img src="img/live-1.jpg" alt="A mentor on a live video session" loading="lazy" style="object-position:center"><div class="z-hb"><p class="z-k">LevelUp Experienced Mentors</p><h3>Live mentors</h3><p>3-month programme: weekly small-group check-ins with experienced mentors and a career counsellor.</p></div></div>
-      <div class="rv"><img src="img/zero/match.webp" alt="Zero matching a portfolio to open roles" loading="lazy"><div class="z-hb"><p class="z-k">LevelUp Hiring Network</p><h3>Get in front of employers</h3><p>Zero matches your portfolio to open roles. We take it to our hiring partners.</p></div></div>
+      <div class="rv"><img src="img/zero/scout.webp" alt="Zero Scout (in beta) introducing a learner to a recruiter" loading="lazy"><div class="z-hb"><p class="z-k">LevelUp Hiring Network</p><h3>Get in front of employers</h3><p>Zero matches your portfolio to open roles. We take it to our hiring partners.</p></div></div>
     </div>
+  </div>
+</section>
+
+<section class="not-hk" id="inside">
+  <div class="wrap">
+    <p class="eyebrow rv">Inside a simulation</p>
+    <h2 class="rv">one project, start to finish.</h2>
+    <div class="z-steps"><figure class="z-step rv"><img src="img/zero/step-world.webp" alt="Zero: pick a project on the map" loading="lazy" width="1200" height="750"><p><b>1</b>Pick a project on the map</p></figure><figure class="z-step rv"><img src="img/zero/step-kickoff.webp" alt="Zero: kickoff with your manager" loading="lazy" width="1200" height="750"><p><b>2</b>Kickoff with your manager</p></figure><figure class="z-step rv"><img src="img/zero/step-stage.webp" alt="Zero: do the work, with feedback at every stage" loading="lazy" width="1200" height="750"><p><b>3</b>Do the work, with feedback at every stage</p></figure><figure class="z-step rv"><img src="img/zero/step-present.webp" alt="Zero: present to the panel" loading="lazy" width="1200" height="750"><p><b>4</b>Present to the panel</p></figure><figure class="z-step rv"><img src="img/zero/step-portfolio.webp" alt="Zero: it lands in your portfolio" loading="lazy" width="1200" height="750"><p><b>5</b>It lands in your portfolio</p></figure></div>
+  </div>
+</section>
+
+<section class="dark not-hk" id="film">
+  <div class="wrap">
+    <p class="eyebrow rv">The film</p>
+    <h2 class="rv">see how Zero works. 1:40.</h2>
+    <div class="z-film rv"><video src="img/zero/film.mp4" poster="img/zero/step-kickoff.webp" controls playsinline preload="none" width="1280" height="720" aria-label="Zero, the film"></video></div>
   </div>
 </section>
 
@@ -902,7 +965,15 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
   </div>
 </section>
 
-<section class="band not-hk" id="plans">
+<section class="band not-hk" id="learners">
+  <div class="wrap">
+    <p class="eyebrow rv">Learners</p>
+    <h2 class="rv">what Zero learners say.</h2>
+    <div class="z-qs"><figure class="z-q rv"><blockquote>“One of the best learning applications I’ve ever come across.”</blockquote><figcaption><img src="img/zero/learner-1.webp" alt="Muhamad Fajri" loading="lazy" width="96" height="96"><span><b>Muhamad Fajri</b>Zero learner</span></figcaption></figure><figure class="z-q rv"><blockquote>“It felt much closer to a real job than any course I have done.”</blockquote><figcaption><img src="img/zero/learner-3.webp" alt="Vladislav Yakunin" loading="lazy" width="96" height="96"><span><b>Vladislav Yakunin</b>Zero learner</span></figcaption></figure><figure class="z-q rv"><blockquote>“Working on a real company scenario makes it feel like real work, not a course.”</blockquote><figcaption><img src="img/zero/learner-7.webp" alt="Bartu Gençcan" loading="lazy" width="96" height="96"><span><b>Bartu Gençcan</b>Zero learner</span></figcaption></figure><figure class="z-q rv"><blockquote>“It’s as close to having live human help as I’ve ever seen.”</blockquote><figcaption><img src="img/zero/learner-4.webp" alt="Jordan Jacobson" loading="lazy" width="96" height="96"><span><b>Jordan Jacobson</b>Zero learner</span></figcaption></figure><figure class="z-q rv"><blockquote>“The things that you do at Zero are going to stick with you forever because you’re building something real.”</blockquote><figcaption><img src="img/zero/learner-10.webp" alt="Sinem Ünlü" loading="lazy" width="96" height="96"><span><b>Sinem Ünlü</b>Zero learner</span></figcaption></figure><figure class="z-q rv"><blockquote>“I loved how the realistic work scenarios made me feel like I was part of something real.”</blockquote><figcaption><img src="img/zero/learner-2.webp" alt="Şimal Su Erdoğan" loading="lazy" width="96" height="96"><span><b>Şimal Su Erdoğan</b>Zero learner</span></figcaption></figure></div>
+  </div>
+</section>
+
+<section class="not-hk" id="plans">
   <div class="wrap">
     <p class="eyebrow rv">Plans</p>
     <h2 class="rv">two ways to join.</h2>
@@ -1035,7 +1106,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><a href="./" class="logo" style="color:var(--ink)">LevelUp</a>
+      <div><a href="./" class="logo" style="color:var(--ink)">LevelUp<span class="lx"> × Zero</span></a>
         <p style="color:var(--muted);margin-top:14px;max-width:32ch;font-size:15.5px">AI job simulations powered by Zero, with live LevelUp mentors. Live courses online and in Hong Kong.</p></div>
       <div><h4>Courses</h4><ul><li class="not-hk"><a href="automation/">AI for Automation</a></li><li class="not-hk"><a href="cyber/">Cyber</a></li><li><a href="build-your-ai-app/">Build and launch your own AI app (Hong Kong)</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="about/">About</a></li><li><a href="./#faq">FAQ</a></li><li><a href="jobs/">Jobs</a></li><li><a href="blog/">Blog</a></li></ul></div>

@@ -265,15 +265,19 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rg
 
 .wa-sec{padding-block:56px}
 .wa-card{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.5vw,32px);flex-wrap:wrap;box-shadow:0 18px 40px -28px rgba(14,14,12,.25)}
-.wa-ava{width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex:none}
+.wa-ava{width:60px;height:60px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
 .wa-ava svg{width:32px;height:32px}
 .wa-text{flex:1;min-width:220px}
 .wa-text h3{font-size:22px;margin-bottom:4px}
 .wa-text p{color:var(--ink2);font-size:15px}
-.wa-btn{background:#25D366;color:#fff;gap:10px}
-.wa-btn:hover{background:#1EBE5A}
+.wa-btn{background:var(--yellow);color:var(--ink);gap:10px}
+.wa-btn.btn-k{background:var(--ink);color:#fff}
+.wa-btn.btn-o{background:transparent;color:var(--ink)}
+.wa-btn:hover{background:#FF7A52}
+.wa-btn.btn-k:hover{background:#2A2925}
+.wa-btn.btn-o:hover{background:var(--band)}
 .wa-btn svg{width:20px;height:20px;flex:none}
-.wa-btn.is-soon{background:#E7F8EE;color:#128C4A;cursor:default;pointer-events:none}
+.wa-btn.is-soon{background:var(--yellow2);color:var(--ink);cursor:default;pointer-events:none}
 @media(max-width:600px){.wa-btn{width:100%}}
 
 .faq{margin-top:40px;display:grid;gap:10px;max-width:860px}
@@ -537,7 +541,7 @@ body.show-xlr span.xlr:after{top:-12px;right:0}
 .sbar .t span{color:#BDBAB0}
 .sbar .btn{height:46px;padding:0 20px;font-size:15px;flex:none}
 @media(max-width:480px){.sbar .t span.hm{display:none}}
-.wa-fab{position:fixed;right:16px;bottom:84px;z-index:41;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
+.wa-fab{position:fixed;right:16px;bottom:84px;z-index:41;width:56px;height:56px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
 .wa-fab svg{width:30px;height:30px}
 body{padding-bottom:76px}
 
@@ -712,6 +716,8 @@ html.is-hk .ddp.ddp3{width:min(320px,94vw);grid-template-columns:1fr}
 @media(max-width:1180px) and (min-width:981px){.links{gap:18px}}
 .locpick{position:relative;display:inline-flex;align-items:center;margin-right:10px}.locpick .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.locpick select{appearance:none;-webkit-appearance:none;font:600 14.5px var(--body);color:var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230E0E0C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/10px;border:1.5px solid var(--line);border-radius:999px;padding:9px 32px 9px 14px;cursor:pointer}.locpick select:hover{border-color:var(--ink)}
 .loc{position:relative}.loc-b{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 15px var(--body);cursor:pointer}.loc-b:hover,.loc.open .loc-b{background:rgba(255,255,255,.12)}.loc-b .fl{font-size:18px;line-height:1}.loc-b svg{opacity:.7}.loc-m{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:none;z-index:70}.loc.open .loc-m{display:block}.loc-m p{margin:6px 10px 6px;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.loc-m button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:10px;border-radius:12px;font:500 15px var(--body);color:var(--ink);cursor:pointer;text-align:left}.loc-m button:hover{background:#F3F1EA}.loc-m button.on{background:var(--ink);color:#fff}.loc-m button span{font-size:18px}.loc-m button em{margin-left:auto;font-style:normal;font-size:12.5px;opacity:.6}@media(max-width:980px){.loc-b .ln{display:none}.loc-b{padding:0 12px}}
+.logo .lx{font-weight:600;opacity:.75}
+html.is-hk .logo .lx{display:none}
 </style>
 <style>
 
@@ -780,7 +786,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
 <body>
 <header id="top">
   <div class="wrap nav">
-    <a href="../" class="logo" aria-label="LevelUp home">LevelUp</a>
+    <a href="../" class="logo" aria-label="LevelUp home">LevelUp<span class="lx"> × Zero</span></a>
     <nav class="links" aria-label="Main">
       <div class="dd"><button type="button" class="dd-b" aria-haspopup="true" aria-expanded="false">Courses <svg viewBox="0 0 12 8" width="11" height="8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1.5l5 5 5-5"/></svg></button>
         <div class="ddp ddp3" role="menu">
@@ -945,7 +951,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><a href="../" class="logo" style="color:var(--ink)">LevelUp</a>
+      <div><a href="../" class="logo" style="color:var(--ink)">LevelUp<span class="lx"> × Zero</span></a>
         <p style="color:var(--muted);margin-top:14px;max-width:32ch;font-size:15.5px">AI job simulations powered by Zero, with live LevelUp mentors. Live courses online and in Hong Kong.</p></div>
       <div><h4>Courses</h4><ul><li class="not-hk"><a href="../automation/">AI for Automation</a></li><li class="not-hk"><a href="../cyber/">Cyber</a></li><li><a href="../build-your-ai-app/">Build and launch your own AI app (Hong Kong)</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="../about/">About</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../jobs/">Jobs</a></li><li><a href="../blog/">Blog</a></li></ul></div>

@@ -39,8 +39,7 @@
   } catch(e){}
   function setCcy(c){
     ccy = c;
-    $$('[data-role]').forEach(function(a){ a.addEventListener('click', function(){ window.luRole = a.dataset.role; waLinks(); }); });
-  $$('.ccy-toggle button').forEach(function(b){ b.classList.toggle('on', b.dataset.ccy === c); b.setAttribute('aria-pressed', b.dataset.ccy === c); });
+    $$('.ccy-toggle button').forEach(function(b){ b.classList.toggle('on', b.dataset.ccy === c); b.setAttribute('aria-pressed', b.dataset.ccy === c); });
     $$('[data-p="course"]').forEach(function(el){ el.textContent = money(c, P.early[c]); });
     $$('[data-p="course-was"]').forEach(function(el){ el.textContent = money(c, P.was[c]); });
     ['starter','career'].forEach(function(k){ var T = (window.LU_PRICES || {})[k]; if (T) $$('[data-p="' + k + '"]').forEach(function(el){ el.textContent = money(c, T[c]); }); });
@@ -55,9 +54,9 @@
     var k = a.dataset.wa, co = a.dataset.cohort ? ', ' + a.dataset.cohort + ' cohort' : '';
     var c = FMT[a.dataset.waCcy] ? a.dataset.waCcy : ccy;
     if (k === 'hk') return "Hi LevelUp, I'd like to book Build and launch your own AI app in Hong Kong (in person, starts 2 February) at HK$" + HK.toLocaleString('en-US') + '. Please send me the booking details.';
-    var LP = window.LU_PRICES || {}, role = window.luRole ? ', ' + window.luRole + ' role' : '';
-    if (k === 'zero-4w' && LP.starter) return "Hi LevelUp, I'd like to join the LevelUp x Zero 4-week course" + role + ' at ' + money(c, LP.starter[c]) + '. Please send me the details.';
-    if (k === 'zero-3m' && LP.career) return "Hi LevelUp, I'd like to join the LevelUp x Zero 3-month programme" + role + ' at ' + money(c, LP.career[c]) + '. Please send me the details.';
+    var LP = window.LU_PRICES || {}, role = window.luRole ? ' (' + window.luRole + ')' : '';
+    if (k === 'zero-4w' && LP.starter) return "Hi LevelUp, I'd like to join the LevelUp × Zero 4-week course" + role + ' at ' + money(c, LP.starter[c]) + '. Please send me the details.';
+    if (k === 'zero-3m' && LP.career) return "Hi LevelUp, I'd like to join the LevelUp × Zero 3-month programme" + role + ' at ' + money(c, LP.career[c]) + '. Please send me the details.';
     if (k === 'automation') return "Hi LevelUp, I'd like to join AI for Automation (4 weeks live online, starts January 2027" + co + ') at ' + money(c, P.early[c]) + '. Please send me the booking details.';
     if (k === 'cyber') return "Hi LevelUp, I'd like to join Cyber (4 weeks live online, starts January 2027) at " + money(c, P.early[c]) + '. Please send me the booking details.';
     if (k === 'ask-cyber') return "Hi LevelUp, I have a question about Cyber.";
@@ -73,6 +72,7 @@
 
   $$('.ccy-toggle button').forEach(function(b){ b.addEventListener('click', function(){ try { localStorage.setItem('luCcy', b.dataset.ccy); } catch(e){} setCcy(b.dataset.ccy); }); });
   setCcy(FMT[ccy] ? ccy : 'USD');
+  $$('[data-role]').forEach(function(a){ a.addEventListener('click', function(){ window.luRole = a.dataset.role; waLinks(); }); });
 
   /* Location picker: country sets the view (Hong Kong in person, India, online) and the currency. Saved, then reload. */
   var LOC = { HK:['🇭🇰','Hong Kong','USD'], SG:['🇸🇬','Singapore','SGD'], AE:['🇦🇪','UAE','AED'], IN:['🇮🇳','India','INR'], PH:['🇵🇭','Philippines','PHP'], GB:['🇬🇧','United Kingdom','GBP'], US:['🇺🇸','United States','USD'], CA:['🇨🇦','Canada','CAD'], XX:['🌐','Elsewhere','USD'] };

@@ -32,8 +32,10 @@
                'America/Edmonton':'CAD', 'America/Winnipeg':'CAD', 'America/Halifax':'CAD', 'Asia/Kolkata':'INR', 'Asia/Calcutta':'INR' };
     if (TZ[tz]) ccy = TZ[tz];
     if (root.classList.contains('is-in')) ccy = 'INR';
+    if (root.classList.contains('mk-ph')) ccy = 'PHP';
     var st = ''; try { st = (localStorage.getItem('luCcy') || '').toUpperCase(); } catch(e){}
     if (FMT[st]) ccy = st;
+    var rg = new URLSearchParams(location.search).get('region') || ''; if (rg === 'us') ccy = 'USD'; if (rg === 'ph') ccy = 'PHP';
     var q = (new URLSearchParams(location.search).get('ccy') || '').toUpperCase(); if (FMT[q]) ccy = q;
     var pg = (root.getAttribute('data-ccy') || '').toUpperCase(); if (FMT[pg]) ccy = pg;
   } catch(e){}
@@ -57,6 +59,9 @@
     var LP = window.LU_PRICES || {}, role = window.luRole ? ' (' + window.luRole + ')' : '';
     if (k === 'zero-4w' && LP.starter) return "Hi LevelUp, I'd like to join the LevelUp × Zero 4-week course" + role + ' at ' + money(c, LP.starter[c]) + '. Please send me the details.';
     if (k === 'zero-3m' && LP.career) return "Hi LevelUp, I'd like to join the LevelUp × Zero 3-month programme" + role + ' at ' + money(c, LP.career[c]) + '. Please send me the details.';
+    /* waitlist pages: course, market, plan and price */
+    if (k === 'wl') { var pr = a.dataset.price || (a.dataset.waP && LP[a.dataset.waP] ? money(c, LP[a.dataset.waP][c]) : ''); return "Hi LevelUp, please add me to the waitlist for " + a.dataset.course + ' (' + (window.luMkt || 'online') + (a.dataset.plan ? ', ' + a.dataset.plan : '') + (pr ? ', ' + pr : '') + ').'; }
+    if (k === 'ask-wl') return "Hi LevelUp, I have a question about " + a.dataset.course + '.';
     if (k === 'automation') return "Hi LevelUp, I'd like to join AI for Automation (4 weeks live online, starts January 2027" + co + ') at ' + money(c, P.early[c]) + '. Please send me the booking details.';
     if (k === 'cyber') return "Hi LevelUp, I'd like to join Cyber (4 weeks live online, starts January 2027) at " + money(c, P.early[c]) + '. Please send me the booking details.';
     if (k === 'ask-cyber') return "Hi LevelUp, I have a question about Cyber.";
@@ -79,7 +84,10 @@
   var TZL = { 'Asia/Hong_Kong':'HK', 'Asia/Macau':'HK', 'Asia/Singapore':'SG', 'Asia/Dubai':'AE', 'Asia/Kolkata':'IN', 'Asia/Calcutta':'IN', 'Asia/Manila':'PH', 'Europe/London':'GB', 'America/Toronto':'CA', 'America/Vancouver':'CA', 'America/Edmonton':'CA', 'America/Winnipeg':'CA', 'America/Halifax':'CA' };
   var loc = ''; try { loc = localStorage.getItem('luLoc') || ''; } catch(e){}
   if (!LOC[loc]) { var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){} loc = TZL[z] || (/^America\//.test(z) ? 'US' : ''); }
-  if (root.classList.contains('is-hk')) loc = 'HK'; else if (root.classList.contains('is-in')) loc = 'IN';
+  var rq = ''; try { rq = new URLSearchParams(location.search).get('region') || ''; } catch(e){}
+  if (rq === 'us') loc = 'US';
+  if (root.classList.contains('is-hk')) loc = 'HK'; else if (root.classList.contains('is-in')) loc = 'IN'; else if (root.classList.contains('mk-ph')) loc = 'PH';
+  window.luMkt = LOC[loc] && loc !== 'XX' ? LOC[loc][1] : 'online'; waLinks();
   if (LOC[loc]) { $$('[data-loc-flag]').forEach(function(el){ el.textContent = LOC[loc][0]; }); $$('[data-loc-name]').forEach(function(el){ el.textContent = LOC[loc][1]; }); }
   $$('.loc-m button').forEach(function(b){ b.classList.toggle('on', b.dataset.loc === loc); b.addEventListener('click', function(){
     var c = b.dataset.loc; try { localStorage.setItem('luLoc', c); localStorage.setItem('luCcy', LOC[c][2]); localStorage.setItem('lu_region', c === 'HK' ? 'hk' : c === 'IN' ? 'in' : 'online'); } catch(e){}

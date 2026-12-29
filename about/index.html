@@ -20,8 +20,10 @@
 <title>About LevelUp</title>
 <script>(function(){var r=document.documentElement,q='',tz='',l='';try{q=new URLSearchParams(location.search).get('region')||'';if(!q){try{q=localStorage.getItem('lu_region')||''}catch(e){}}tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';l=(navigator.languages||[navigator.language||'']).concat([Intl.DateTimeFormat().resolvedOptions().locale||'']).join(',')}catch(e){}
 var hk=/^Asia\/(Hong_Kong|Macau)$/.test(tz),ind=/^Asia\/(Kolkata|Calcutta)$/.test(tz)||/(^|,)en-IN(,|$)/i.test(l);
-if(q==='hk'){hk=true;ind=false}else if(q==='in'){ind=true;hk=false}else if(q==='online'){hk=false;ind=false}
-if(hk)r.classList.add('is-hk');else if(ind)r.classList.add('is-in');})();</script>
+if(q==='hk'){hk=true;ind=false}else if(q==='in'){ind=true;hk=false}else if(q==='online'||q==='us'||q==='ph'){hk=false;ind=false}
+if(hk)r.classList.add('is-hk');else if(ind)r.classList.add('is-in');
+var u='',L='';try{u=new URLSearchParams(location.search).get('region')||'';L=localStorage.getItem('luLoc')||''}catch(e){}
+r.classList.add('mk-'+(hk?'hk':ind?'in':(u==='ph'||(!u&&(L==='PH'||(!L&&tz==='Asia/Manila'))))?'ph':'on'));})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -718,6 +720,10 @@ html.is-hk .ddp.ddp3{width:min(320px,94vw);grid-template-columns:1fr}
 .loc{position:relative}.loc-b{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 15px var(--body);cursor:pointer}.loc-b:hover,.loc.open .loc-b{background:rgba(255,255,255,.12)}.loc-b .fl{font-size:18px;line-height:1}.loc-b svg{opacity:.7}.loc-m{position:absolute;right:0;top:calc(100% + 10px);width:250px;background:#fff;color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:none;z-index:70}.loc.open .loc-m{display:block}.loc-m p{margin:6px 10px 6px;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.loc-m button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;padding:10px;border-radius:12px;font:500 15px var(--body);color:var(--ink);cursor:pointer;text-align:left}.loc-m button:hover{background:#F3F1EA}.loc-m button.on{background:var(--ink);color:#fff}.loc-m button span{font-size:18px}.loc-m button em{margin-left:auto;font-style:normal;font-size:12.5px;opacity:.6}@media(max-width:980px){.loc-b .ln{display:none}.loc-b{padding:0 12px}}
 .logo .lx{font-weight:600;opacity:.75}
 html.is-hk .logo .lx{display:none}
+
+/* ===== Market views (30 Dec 2026): data-mk="in ph hk on" shows an element only in those markets ===== */
+html.mk-in [data-mk]:not([data-mk~="in"]),html.mk-ph [data-mk]:not([data-mk~="ph"]),html.mk-hk [data-mk]:not([data-mk~="hk"]),html.mk-on [data-mk]:not([data-mk~="on"]){display:none!important}
+.fit a{font-weight:700;color:var(--ink)}
 </style>
 <script>
 /* ---- Ads tracking. Paste IDs to switch on; empty = nothing loads. ---- */
@@ -766,7 +772,15 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
         <div class="ddp ddp3" role="menu">
           <div class="ddc not-hk"><a class="ddh" href="../automation/"><span class="ddi">⚙️</span>AI for Automation</a><p>Automate the busywork in your job. 4 weeks, live online.</p></div>
           <div class="ddc not-hk"><a class="ddh" href="../cyber/"><span class="ddi">🛡️</span>Cyber</a><p>Cybersecurity and AI security. Hack the Bot, then defend it.</p></div>
+          <div class="ddc" data-mk="in ph"><a class="ddh" href="../business-analyst/"><span class="ddi">📊</span>Business Analyst with AI</a><p>Job-ready in 3 months. No coding. Waitlist open.</p></div>
+          <div class="ddc" data-mk="in"><a class="ddh" href="../ai-engineer/"><span class="ddi">🤖</span>AI Engineer</a><p>Job-ready in 3 months, for engineers who code. Waitlist open.</p></div>
+          <div class="ddc" data-mk="on"><a class="ddh" href="../forward-deployed-engineer/"><span class="ddi">🚀</span>Forward Deployed Engineer</a><p>12 weeks, for software engineers. Waitlist open.</p></div>
+          <div class="ddc" data-mk="on"><a class="ddh" href="../ai-security-engineer/"><span class="ddi">🔐</span>AI Security Engineer</a><p>12 weeks, for security and IT staff. Waitlist open.</p></div>
+          <div class="ddc" data-mk="on"><a class="ddh" href="../ai-native-lawyer/"><span class="ddi">⚖️</span>AI-Native Lawyer</a><p>4 weeks, for lawyers. Waitlist open.</p></div>
+          <div class="ddc" data-mk="ph"><a class="ddh" href="../ai-automation-specialist/"><span class="ddi">⚙️</span>AI Automation Specialist</a><p>4 weeks live, for VAs and freelancers. Waitlist open.</p></div>
           <div class="ddc"><a class="ddh" href="../build-your-ai-app/"><span class="ddi">🇭🇰</span>Build and launch your own AI app</a><p>In person in Hong Kong. Starts 2 February.</p></div>
+          <div class="ddc" data-mk="hk"><a class="ddh" href="../data-scientist/"><span class="ddi">📈</span>Data Scientist with AI</a><p>Job-ready in 3 months. Waitlist open.</p></div>
+          <div class="ddc" data-mk="hk"><a class="ddh" href="../financial-analyst/"><span class="ddi">💹</span>Financial Analyst with AI</a><p>3 months, for finance and banking staff. Waitlist open.</p></div>
         </div>
       </div>
       <a href="../#roles" class="not-hk">Roles</a><a href="../about/">About</a><a href="../#faq">FAQ</a><a href="../jobs/" class="navjobs">Jobs <em>~$100/hr</em></a><a href="../blog/">Blog</a>
@@ -777,7 +791,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
 </header>
 <div class="drawer" id="drawer">
   <p class="dr-h">Courses</p>
-  <div class="dr-sub"><a href="../automation/" class="not-hk">⚙️ AI for Automation</a><a href="../cyber/" class="not-hk">🛡️ Cyber</a><a href="../build-your-ai-app/">🇭🇰 Build and launch your own AI app</a></div>
+  <div class="dr-sub"><a href="../automation/" class="not-hk">⚙️ AI for Automation</a><a href="../cyber/" class="not-hk">🛡️ Cyber</a><a href="../build-your-ai-app/">🇭🇰 Build and launch your own AI app</a><a href="../business-analyst/" data-mk="in ph">📊 Business Analyst with AI</a><a href="../ai-engineer/" data-mk="in">🤖 AI Engineer</a><a href="../forward-deployed-engineer/" data-mk="on">🚀 Forward Deployed Engineer</a><a href="../ai-security-engineer/" data-mk="on">🔐 AI Security Engineer</a><a href="../ai-native-lawyer/" data-mk="on">⚖️ AI-Native Lawyer</a><a href="../ai-automation-specialist/" data-mk="ph">⚙️ AI Automation Specialist</a><a href="../data-scientist/" data-mk="hk">📈 Data Scientist with AI</a><a href="../financial-analyst/" data-mk="hk">💹 Financial Analyst with AI</a></div>
   <a href="../#roles" class="not-hk">Roles</a><a href="../about/">About</a><a href="../#faq">FAQ</a><a href="../jobs/">Jobs <em class="drjobs">~$100/hr</em></a><a href="../blog/">Blog</a>
 </div>
 
@@ -851,7 +865,7 @@ window.ACC_GA4_ID = '';          // GA4 > Admin > Data streams > Measurement ID 
     <div class="fgrid">
       <div><a href="../" class="logo" style="color:var(--ink)">LevelUp<span class="lx"> × Zero</span></a>
         <p style="color:var(--muted);margin-top:14px;max-width:32ch;font-size:15.5px">AI job simulations powered by Zero, with live LevelUp mentors. Live courses online and in Hong Kong.</p></div>
-      <div><h4>Courses</h4><ul><li class="not-hk"><a href="../automation/">AI for Automation</a></li><li class="not-hk"><a href="../cyber/">Cyber</a></li><li><a href="../build-your-ai-app/">Build and launch your own AI app (Hong Kong)</a></li></ul></div>
+      <div><h4>Courses</h4><ul><li class="not-hk"><a href="../automation/">AI for Automation</a></li><li class="not-hk"><a href="../cyber/">Cyber</a></li><li><a href="../build-your-ai-app/">Build and launch your own AI app (Hong Kong)</a></li><li><a href="../business-analyst/">Business Analyst with AI</a></li><li><a href="../ai-engineer/">AI Engineer</a></li><li><a href="../forward-deployed-engineer/">Forward Deployed Engineer</a></li><li><a href="../ai-security-engineer/">AI Security Engineer</a></li><li><a href="../ai-native-lawyer/">AI-Native Lawyer</a></li><li><a href="../ai-automation-specialist/">AI Automation Specialist</a></li><li><a href="../data-scientist/">Data Scientist with AI</a></li><li><a href="../financial-analyst/">Financial Analyst with AI</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="../about/">About</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../jobs/">Jobs</a></li><li><a href="../blog/">Blog</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="../privacy/">Privacy</a></li><li><a href="../terms/">Terms</a></li><li><a href="../refund/">Refunds</a></li></ul></div>
     </div>
